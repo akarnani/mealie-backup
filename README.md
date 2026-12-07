@@ -30,7 +30,7 @@ This repository contains a simple tool and a Helm chart to automate backups of y
 - **Auto Release**: After a dependency PR merges, releases the next patch version automatically when everything since the last `vX.Y.Z` tag is a dependency update (`Auto-Release: patch` trailer, or Dependabot/Renovate), CI/docs-only, or a merge. Otherwise it opens a `release-needed` issue.
 - **Release**: Cut a release by hand from the Actions tab (patch/minor/major). It bumps the chart version, tags `vX.Y.Z` and runs Publish.
 
-The release flow is shared with akarnani's other hobby repos; see [`.github/RELEASING.md`](.github/RELEASING.md).
+Auto Release and Release call the shared actions in [akarnani/release-actions](https://github.com/akarnani/release-actions); see [`.github/RELEASING.md`](.github/RELEASING.md).
 
 ## Deployment (Secure Method)
 
