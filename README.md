@@ -27,6 +27,10 @@ This repository contains a simple tool and a Helm chart to automate backups of y
 ## GitHub Actions
 - **Lint**: Runs on every push to `main` and pull requests. Lints Python code and the Helm chart.
 - **Publish**: Runs on new version tags (e.g. `v1.0.0`). Builds/pushes the Docker image and publishes the Helm chart using `chart-releaser`.
+- **Auto Release**: After a dependency PR merges, releases the next patch version automatically when everything since the last `vX.Y.Z` tag is a dependency update (`Auto-Release: patch` trailer, or Dependabot/Renovate), CI/docs-only, or a merge. Otherwise it opens a `release-needed` issue.
+- **Release**: Cut a release by hand from the Actions tab (patch/minor/major). It bumps the chart version, tags `vX.Y.Z` and runs Publish.
+
+Auto Release and Release call the shared actions in [akarnani/release-actions](https://github.com/akarnani/release-actions); see [`.github/RELEASING.md`](.github/RELEASING.md).
 
 ## Deployment (Secure Method)
 
